@@ -1,6 +1,7 @@
 package symulator;
 
 public class Samochod {
+
     private final Silnik silnik;
     private final SkrzyniaBiegow skrzynia;
 
@@ -10,11 +11,14 @@ public class Samochod {
     }
 
     public void wlacz() {
-        silnik.uruchom();
+        silnik.wlacz();
     }
 
     public void wylacz() {
-        silnik.zatrzymaj();
-        skrzynia.ustawLuz();
+        silnik.wylacz();
+
+        skrzynia.wcisnijSprzeglo();
+        skrzynia.zmienBieg(0);
+        skrzynia.puscSprzeglo();
     }
 }

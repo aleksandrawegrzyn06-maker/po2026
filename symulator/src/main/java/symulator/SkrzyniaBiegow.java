@@ -1,36 +1,50 @@
 package symulator;
+public class SkrzyniaBiegow {
 
-public class SkrzyniaBiegow extends Komponent {
-    private final int iloscBiegow;
-    private final Sprzeglo sprzeglo;
-    private int aktualnyBieg;
+    private int bieg;
+    private int maxBieg;
+    private boolean sprzeglo;
 
-    public SkrzyniaBiegow(String nazwa, double waga, double cena,
-                          int iloscBiegow, Sprzeglo sprzeglo) {
-        super(nazwa, waga, cena);
-        this.iloscBiegow = iloscBiegow;
-        this.sprzeglo = sprzeglo;
-    }
+    public SkrzyniaBiegow(int maxBieg) {
 
-    public void zwiekszBieg() {
-        if (sprzeglo.isWcisniete() && aktualnyBieg < iloscBiegow) {
-            aktualnyBieg++;
+        if (maxBieg <= 0) {
+            throw new IllegalArgumentException(
+                    "Nieprawidlowa liczba biegow");
         }
+
+        this.maxBieg = maxBieg;
+        this.bieg = 0;
+        this.sprzeglo = false;
     }
 
-    public void zmniejszBieg() {
-        if (sprzeglo.isWcisniete() && aktualnyBieg < 0) {
-            aktualnyBieg--;
+    public void wcisnijSprzeglo() {
+        sprzeglo = true;
+    }
+
+    public void puscSprzeglo() {
+        sprzeglo = false;
+    }
+
+    public void zmienBieg(int nowyBieg) {
+
+        if (!sprzeglo) {
+            throw new IllegalStateException(
+                    "Nie wcisnieto sprzegla");
         }
+
+        if (nowyBieg < 0 || nowyBieg > maxBieg) {
+            throw new IllegalArgumentException(
+                    "Nieprawidlowy bieg");
+        }
+
+        this.bieg = nowyBieg;
     }
 
-    public void ustawLuz() {
-        aktualnyBieg=0;
+    public int getBieg() {
+        return bieg;
     }
 
-    public int getAktBieg() {
-        return aktualnyBieg;
+    public boolean czySprzegloWcisniete() {
+        return sprzeglo;
     }
 }
-
-
