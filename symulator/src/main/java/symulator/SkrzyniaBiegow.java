@@ -47,4 +47,21 @@ public class SkrzyniaBiegow {
     public boolean czySprzegloWcisniete() {
         return sprzeglo;
     }
+
+    public int zmienBiegO(int roznica) {
+        int nowyBieg = bieg + roznica;
+
+        if (nowyBieg < 0 || nowyBieg > maxBieg) {
+            return bieg;
+        }
+
+        wcisnijSprzeglo();
+        try {
+            zmienBieg(nowyBieg);
+        } finally {
+            puscSprzeglo();
+        }
+
+        return bieg;
+    }
 }

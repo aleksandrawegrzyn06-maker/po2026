@@ -1,4 +1,3 @@
-
 package symulator;
 
 public class Main {

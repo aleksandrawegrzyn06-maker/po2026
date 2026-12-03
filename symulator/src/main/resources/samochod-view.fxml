@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="symulator.SamochodController"
+            prefWidth="360" prefHeight="280">
+    <center>
+        <VBox alignment="CENTER" spacing="10" maxWidth="240">
+            <ComboBox fx:id="carComboBox" onAction="#onCarSelected"/>
+            <Button fx:id="startButton" text="Włącz" onAction="#onStartButton"/>
+            <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton"/>
+            <Button fx:id="gearUpButton" text="Zwiększ bieg" onAction="#onGearUpButton"/>
+            <Button fx:id="gearDownButton" text="Zmniejsz bieg" onAction="#onGearDownButton"/>
+            <Label fx:id="statusLabel"/>
+        </VBox>
+    </center>
+</BorderPane>

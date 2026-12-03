@@ -21,4 +21,7 @@ public class Samochod {
         skrzynia.zmienBieg(0);
         skrzynia.puscSprzeglo();
     }
+    public int zmienBiegO(int roznica) {
+        return skrzynia.zmienBiegO(roznica);
+    }
 }
