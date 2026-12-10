@@ -1,4 +1,4 @@
-package symulator;
+package agh.po.symulatorgui;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -8,6 +8,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import symulator.Samochod;
+import symulator.Silnik;
+import symulator.SkrzyniaBiegow;
+import javafx.scene.control.Alert;
 
 public class SamochodController {
     private final Map<String, Samochod> samochody = new LinkedHashMap<>();
@@ -74,7 +78,18 @@ public class SamochodController {
     }
 
     private void pokazBiegPoZmianie(int roznica) {
-        int bieg = wybranySamochod().zmienBiegO(roznica);
-        statusLabel.setText("Bieg: " + bieg);
+        SkrzyniaBiegow skrzynia = wybranySamochod().getSkrzynia();
+
+        try {
+            skrzynia.zmienBieg(skrzynia.getBieg() + roznica);
+            statusLabel.setText("Bieg: " + skrzynia.getBieg());
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Błąd zmiany biegu");
+            alert.setHeaderText(null);
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
     }
 }
+

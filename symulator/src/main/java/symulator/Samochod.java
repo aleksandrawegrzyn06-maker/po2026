@@ -24,4 +24,7 @@ public class Samochod {
     public int zmienBiegO(int roznica) {
         return skrzynia.zmienBiegO(roznica);
     }
+    public SkrzyniaBiegow getSkrzynia() {
+        return skrzynia;
+    }
 }
