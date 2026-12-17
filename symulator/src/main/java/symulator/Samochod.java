@@ -27,4 +27,7 @@ public class Samochod {
     public SkrzyniaBiegow getSkrzynia() {
         return skrzynia;
     }
+    public Silnik getSilnik() {
+        return silnik;
+    }
 }

@@ -35,6 +35,9 @@
                                 <HBox spacing="8">
                                     <Button fx:id="startButton" text="Włącz" onAction="#onStartButton"/>
                                     <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton"/>
+                                    <Button fx:id="driveButton"
+                                            text="Jedź do celu"
+                                            onAction="#onDriveButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -43,10 +46,11 @@
                     <TitledPane text="Silnik">
                         <content>
                             <VBox spacing="8">
+                                <Label fx:id="engineInfoLabel" wrapText="true"/>
                                 <TextField fx:id="rpmTextField" text="0 obr./min" editable="false"/>
                                 <HBox spacing="8">
-                                    <Button fx:id="gasUpButton" text="Dodaj gazu"/>
-                                    <Button fx:id="gasDownButton" text="Ujmij gazu"/>
+                                    <Button fx:id="gasUpButton" text="Dodaj gazu" onAction="#onGasUpButton"/>
+                                    <Button fx:id="gasDownButton" text="Ujmij gazu" onAction="#onGasDownButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -55,6 +59,7 @@
                     <TitledPane text="Skrzynia biegów">
                         <content>
                             <VBox spacing="8">
+                                <Label fx:id="gearInfoLabel" wrapText="true"/>
                                 <TextField fx:id="gearTextField" text="0 (luz)" editable="false"/>
                                 <HBox spacing="8">
                                     <Button fx:id="gearUpButton" text="Zwiększ bieg" onAction="#onGearUpButton"/>
@@ -67,10 +72,11 @@
                     <TitledPane text="Sprzęgło">
                         <content>
                             <VBox spacing="8">
+                                <Label fx:id="clutchInfoLabel" wrapText="true"/>
                                 <TextField fx:id="clutchTextField" text="Zwolnione" editable="false"/>
                                 <HBox spacing="8">
-                                    <Button fx:id="clutchPressButton" text="Wciśnij"/>
-                                    <Button fx:id="clutchReleaseButton" text="Zwolnij"/>
+                                    <Button fx:id="clutchPressButton" text="Wciśnij" onAction="#onClutchPressButton"/>
+                                    <Button fx:id="clutchReleaseButton" text="Zwolnij" onAction="#onClutchReleaseButton"/>
                                 </HBox>
                             </VBox>
                         </content>

@@ -1,11 +1,19 @@
 package symulator;
-public class Silnik {
+
+public class Silnik extends Komponent {
 
     private boolean wlaczony;
     private int obroty;
-    private int maxObroty;
+    private final int maxObroty;
 
     public Silnik(int maxObroty) {
+        this("Silnik", 0, 0, maxObroty);
+    }
+
+    public Silnik(String nazwa, double waga,
+                  double cena, int maxObroty) {
+
+        super(nazwa, waga, cena);
 
         if (maxObroty <= 0) {
             throw new IllegalArgumentException(
@@ -50,7 +58,7 @@ public class Silnik {
                     "Nieprawidlowa zmiana obrotow");
         }
 
-        obroty = obroty + ile;
+        obroty += ile;
     }
 
     public void zmniejszObroty(int ile) {
@@ -65,7 +73,7 @@ public class Silnik {
                     "Nieprawidlowa zmiana obrotow");
         }
 
-        obroty = obroty - ile;
+        obroty -= ile;
     }
 
     public int getObroty() {

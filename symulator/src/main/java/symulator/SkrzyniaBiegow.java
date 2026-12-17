@@ -1,11 +1,22 @@
 package symulator;
-public class SkrzyniaBiegow {
+
+import java.util.Objects;
+
+public class SkrzyniaBiegow extends Komponent {
 
     private int bieg;
-    private int maxBieg;
-    private boolean sprzeglo;
+    private final int maxBieg;
+    private final Sprzeglo sprzeglo;
 
     public SkrzyniaBiegow(int maxBieg) {
+        this("Skrzynia biegów", 0, 0, maxBieg,
+                new Sprzeglo("Sprzęgło", 0, 0));
+    }
+
+    public SkrzyniaBiegow(String nazwa, double waga, double cena,
+                          int maxBieg, Sprzeglo sprzeglo) {
+
+        super(nazwa, waga, cena);
 
         if (maxBieg <= 0) {
             throw new IllegalArgumentException(
@@ -14,20 +25,29 @@ public class SkrzyniaBiegow {
 
         this.maxBieg = maxBieg;
         this.bieg = 0;
-        this.sprzeglo = false;
+        this.sprzeglo = Objects.requireNonNull(
+                sprzeglo, "Brak sprzęgła");
+    }
+
+    public Sprzeglo getSprzeglo() {
+        return sprzeglo;
     }
 
     public void wcisnijSprzeglo() {
-        sprzeglo = true;
+        sprzeglo.wcisnij();
     }
 
     public void puscSprzeglo() {
-        sprzeglo = false;
+        sprzeglo.zwolnij();
+    }
+
+    public boolean czySprzegloWcisniete() {
+        return sprzeglo.isWcisniete();
     }
 
     public void zmienBieg(int nowyBieg) {
 
-        if (!sprzeglo) {
+        if (!czySprzegloWcisniete()) {
             throw new IllegalStateException(
                     "Nie wcisnieto sprzegla");
         }
@@ -44,11 +64,8 @@ public class SkrzyniaBiegow {
         return bieg;
     }
 
-    public boolean czySprzegloWcisniete() {
-        return sprzeglo;
-    }
-
     public int zmienBiegO(int roznica) {
+
         int nowyBieg = bieg + roznica;
 
         if (nowyBieg < 0 || nowyBieg > maxBieg) {
@@ -56,6 +73,7 @@ public class SkrzyniaBiegow {
         }
 
         wcisnijSprzeglo();
+
         try {
             zmienBieg(nowyBieg);
         } finally {
